@@ -1,0 +1,21 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "wifi_manager.c"
+        "web_server.c"
+        "console_adapter.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        ac_control
+        daikin_ir
+        nvs_flash
+        esp_wifi
+        esp_event
+        esp_netif
+        esp_http_server
+        json
+    EMBED_FILES
+        "webpage/index.html"
+        "webpage/app.css"
+        "webpage/app.js"
+)
