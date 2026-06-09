@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daikin IR Control</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Daikin IR Control</h1>
+          <p id="summary">Memuat state...</p>
+        </div>
+        <span id="status" class="status">Sync</span>
+      </header>
+
+      <section class="control-grid">
+        <div class="panel power-panel">
+          <div class="button-row">
+            <button id="powerOn" class="primary" type="button">ON</button>
+            <button id="powerOff" class="danger" type="button">OFF</button>
+            <button id="send" type="button">Send</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="auto">Auto</option>
+            <option value="cool">Cool</option>
+            <option value="heat">Heat</option>
+            <option value="dry">Dry</option>
+            <option value="fan">Fan</option>
+          </select>
+
+          <label for="temperature">Temperature</label>
+          <div class="stepper">
+            <button id="tempDown" type="button">-</button>
+            <input id="temperature" type="number" min="10" max="30" step="1">
+            <button id="tempUp" type="button">+</button>
+          </div>
+
+          <label for="fan">Fan</label>
+          <select id="fan">
+            <option value="auto">Auto</option>
+            <option value="silent">Silent</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div class="panel toggles">
+          <label><input id="swingVertical" type="checkbox"> Swing vertical</label>
+          <label><input id="swingHorizontal" type="checkbox"> Swing horizontal</label>
+          <label><input id="econo" type="checkbox"> Econo</label>
+          <label><input id="powerful" type="checkbox"> Powerful</label>
+          <label><input id="comfort" type="checkbox"> Comfort</label>
+          <label><input id="outdoorSilent" type="checkbox"> Outdoor silent</label>
+          <label><input id="ecoSensing" type="checkbox"> Eco sensing</label>
+        </div>
+
+        <div class="panel">
+          <label for="time">Remote time</label>
+          <input id="time" type="time">
+
+          <label><input id="timerOnEnabled" type="checkbox"> Timer on</label>
+          <input id="timerOn" type="time">
+
+          <label><input id="timerOffEnabled" type="checkbox"> Timer off</label>
+          <input id="timerOff" type="time">
+        </div>
+      </section>
+
+      <footer class="actions">
+        <button id="apply" class="primary wide" type="button">Apply & Send</button>
+        <button id="refresh" type="button">Refresh</button>
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

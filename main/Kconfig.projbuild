@@ -1,0 +1,44 @@
+menu "Daikin IR Example"
+
+    config DAIKIN_IR_TX_GPIO
+        int "IR transmitter GPIO"
+        default 4
+        range 0 48
+        help
+            GPIO connected to the IR transmitter driver input.
+
+    config DAIKIN_IR_INVERT_OUTPUT
+        bool "Invert IR transmitter output"
+        default n
+        help
+            Enable this if the IR LED driver turns on when the GPIO level is low.
+
+    config DAIKIN_SERIAL_CLI
+        bool "Enable serial command CLI"
+        default y
+        help
+            Keep the serial monitor command interface enabled alongside the web UI.
+
+    config DAIKIN_WEB_AP_SSID
+        string "Web UI SoftAP SSID"
+        default "Daikin-IR"
+        help
+            WiFi access point SSID created by the ESP32.
+
+    config DAIKIN_WEB_AP_PASSWORD
+        string "Web UI SoftAP password"
+        default "12345678"
+        help
+            WPA2 password for the SoftAP. Use an empty value for an open network.
+
+    config DAIKIN_WEB_AP_CHANNEL
+        int "Web UI SoftAP channel"
+        default 6
+        range 1 13
+
+    config DAIKIN_WEB_AP_MAX_CONN
+        int "Web UI SoftAP max clients"
+        default 4
+        range 1 8
+
+endmenu
